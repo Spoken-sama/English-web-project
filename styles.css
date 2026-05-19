@@ -351,3 +351,299 @@ footer {
     justify-content: space-between;
   }
 }
+
+.minesweeper-container {
+  padding: 1rem;
+}
+
+.minesweeper-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.8rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.info-item .label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.info-item .value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--skullcrusher-brass);
+}
+
+.game-board {
+  display: inline-grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  margin: 0 auto;
+  width: fit-content;
+}
+
+.cell {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #999;
+  background: linear-gradient(135deg, #b8a080, #9e8f70);
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+  user-select: none;
+  transition: 0.1s ease;
+  box-shadow: inset 2px 2px 5px rgba(255, 255, 255, 0.2), inset -2px -2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.cell:hover:not(.revealed):not(.flagged) {
+  background: linear-gradient(135deg, #c9b898, #af9f88);
+}
+
+.cell.revealed {
+  background: linear-gradient(135deg, #7a6d5a, #6b5f4c);
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.5);
+  cursor: default;
+}
+
+.cell.flagged {
+  background: linear-gradient(135deg, #b8a080, #9e8f70);
+  color: #ff6b6b;
+  font-size: 1.1rem;
+}
+
+.cell.mine {
+  background: #8b0000;
+  color: #ffff00;
+}
+
+.cell.empty {
+  color: transparent;
+}
+
+.cell.number-1 {
+  color: #0066cc;
+}
+
+.cell.number-2 {
+  color: #008000;
+}
+
+.cell.number-3 {
+  color: #cc0000;
+}
+
+.cell.number-4 {
+  color: #000080;
+}
+
+.cell.number-5 {
+  color: #800000;
+}
+
+.cell.number-6 {
+  color: #008080;
+}
+
+.cell.number-7 {
+  color: #000000;
+}
+
+.cell.number-8 {
+  color: #808080;
+}
+
+.minesweeper-container > .btn {
+  display: block;
+  margin: 1.5rem auto 0;
+}
+
+.game-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.awareness-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  max-height: 700px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200, 160, 100, 0.5) rgba(86, 58, 33, 0.3);
+}
+
+.awareness-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.awareness-panel::-webkit-scrollbar-track {
+  background: rgba(86, 58, 33, 0.3);
+  border-radius: 3px;
+}
+
+.awareness-panel::-webkit-scrollbar-thumb {
+  background: rgba(200, 160, 100, 0.5);
+  border-radius: 3px;
+}
+
+.awareness-panel::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 160, 100, 0.7);
+}
+
+.awareness-header {
+  text-align: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--line);
+}
+
+.awareness-header h3 {
+  margin: 0;
+  color: var(--warm-sand);
+  font-size: 1.1rem;
+}
+
+.awareness-content {
+  flex: 1;
+  position: relative;
+}
+
+.awareness-section {
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  animation: fadeOut 0.3s ease-out forwards;
+}
+
+.awareness-section.active {
+  opacity: 1;
+  position: relative;
+  animation: fadeIn 0.3s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.awareness-section h4 {
+  margin: 0 0 0.8rem;
+  color: var(--skullcrusher-brass);
+  font-size: 1rem;
+}
+
+.awareness-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  list-style: none;
+}
+
+.awareness-list li {
+  margin-bottom: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+  padding-left: 0.5rem;
+  border-left: 3px solid rgba(200, 160, 100, 0.4);
+  padding-left: 0.8rem;
+}
+
+.awareness-list strong {
+  color: var(--warm-sand);
+}
+
+.awareness-footer {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.awareness-footer p {
+  margin: 0.4rem 0;
+  color: var(--muted);
+}
+
+.awareness-footer a {
+  color: var(--skullcrusher-brass);
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.awareness-footer a:hover {
+  color: var(--warm-sand);
+}
+
+@media (max-width: 1200px) {
+  .game-wrapper {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .awareness-panel {
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .minesweeper-info {
+    grid-template-columns: 1fr;
+  }
+
+  .game-board {
+    grid-template-columns: repeat(6, 1fr) !important;
+  }
+
+  .cell {
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+  }
+
+  .awareness-panel {
+    max-height: 300px;
+  }
+}

@@ -23,16 +23,94 @@
       </nav>
 
       <section class="section glass">
-        <h2>Mini-Game (coming soon)</h2>
-        <div class="empty-box">
-          <div>
-            <h3 style="margin-bottom: 0.5rem">This page is intentionally left empty for now.</h3>
-            <p>Game prototype will be added in a later phase.</p>
+        <h2>Minesweeper</h2>
+        <div class="game-wrapper">
+          <div class="minesweeper-container">
+            <div class="minesweeper-info">
+              <div class="info-item">
+                <span class="label">Mines:</span>
+                <span id="mines-count" class="value">10</span>
+              </div>
+              <div class="info-item">
+                <span class="label">Time:</span>
+                <span id="timer" class="value">0:00</span>
+              </div>
+              <div class="info-item">
+                <span class="label">Status:</span>
+                <span id="status" class="value">Ready</span>
+              </div>
+            </div>
+            <div id="game-board" class="game-board"></div>
+            <button id="reset-btn" class="btn btn-primary" style="margin-top: 1rem;">New Game</button>
+          </div>
+
+          <div class="awareness-panel">
+            <div class="awareness-header">
+              <h3>Real Threat: Landmines in Egypt 🇪🇬</h3>
+            </div>
+            
+            <div class="awareness-content">
+              <div id="awareness-intro" class="awareness-section active">
+                <h4>The Reality on the Ground</h4>
+                <p>Landmines and unexploded ordnance left from decades of conflicts continue to threaten Egyptian civilians, particularly in the Western Desert and Sinai Peninsula.</p>
+                <ul class="awareness-list">
+                  <li><strong>2024 Casualties:</strong> 8 recorded incidents (2 killed, 6 injured)</li>
+                  <li><strong>Historical Impact:</strong> Since 1982, thousands have been affected by mine-related incidents</li>
+                  <li><strong>Contamination:</strong> Extent remains unknown due to ongoing conflicts</li>
+                </ul>
+              </div>
+
+              <div id="awareness-types" class="awareness-section">
+                <h4>Types of Mines Threatening Egypt</h4>
+                <ul class="awareness-list">
+                  <li><strong>Anti-Personnel Mines:</strong> Designed to kill or injure individual soldiers; often affect civilians</li>
+                  <li><strong>Anti-Tank Mines:</strong> Larger mines targeting vehicles, can also harm civilians</li>
+                  <li><strong>Cluster Munitions:</strong> Scatter submunitions over wide areas, leaving similar contamination</li>
+                  <li><strong>Unexploded Ordnance (UXO):</strong> Shells, bombs, and weapons that didn't detonate during conflicts</li>
+                </ul>
+              </div>
+
+              <div id="awareness-impact" class="awareness-section">
+                <h4>Impact on Communities</h4>
+                <ul class="awareness-list">
+                  <li><strong>Land Denial:</strong> Fertile land and agricultural areas rendered unusable</li>
+                  <li><strong>Humanitarian Crisis:</strong> Displacement of populations and limited access to resources</li>
+                  <li><strong>Economic Impact:</strong> Reduced development opportunities in affected regions</li>
+                  <li><strong>Psychological Trauma:</strong> Communities living in fear of hidden threats</li>
+                </ul>
+              </div>
+
+              <div id="awareness-prevention" class="awareness-section">
+                <h4>Prevention & Safety</h4>
+                <ul class="awareness-list">
+                  <li><strong>Awareness Training:</strong> Education on recognizing danger signs and avoiding contaminated areas</li>
+                  <li><strong>Mine Clearance Operations:</strong> Professional demining teams working to remove threats</li>
+                  <li><strong>Medical Support:</strong> Emergency response teams for mine victims</li>
+                  <li><strong>International Cooperation:</strong> Support from organizations like the Landmine Monitor</li>
+                </ul>
+              </div>
+
+              <div id="awareness-solutions" class="awareness-section">
+                <h4>Path to a Mine-Free Egypt</h4>
+                <ul class="awareness-list">
+                  <li><strong>Mine Ban Treaty:</strong> Egypt should ratify the Ottawa Treaty to strengthen commitment</li>
+                  <li><strong>Technology:</strong> Advanced detection and removal equipment</li>
+                  <li><strong>Funding:</strong> Sustainable resources for long-term clearance programs</li>
+                  <li><strong>Community Involvement:</strong> Local engagement in recovery and reconstruction</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="awareness-footer">
+              <p><small>Data source: <a href="https://the-monitor.org/country-profile/egypt" target="_blank">The Monitor - Landmine & Cluster Munition Monitor</a></small></p>
+              <p><small>Support organizations working to clear mines and help victims</small></p>
+            </div>
           </div>
         </div>
       </section>
 
       <footer class="glass">© 2026 EOE - Eyes of Egypt.</footer>
     </div>
+    <script src="minigame.js"></script>
   </body>
 </html>
